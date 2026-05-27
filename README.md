@@ -32,25 +32,47 @@ live reload in FMOD Studio.
 
 ## Installation
 
-### Option A: Install from PyPI (recommended)
+### Option A: Install from PyPI
 
 ```bash
 pip install fmod-mcp
+```
+
+### Option B: Install directly from GitHub (no PyPI needed)
+
+```bash
+pip install git+https://github.com/Magedeline/fmod-mcp.git
 ```
 
 Or with a virtual environment (recommended):
 
 ```bash
 python -m venv .venv
-.venv/Scripts/activate      # Windows
+.venv\Scripts\activate      # Windows
 source .venv/bin/activate   # macOS / Linux
-pip install fmod-mcp
+pip install git+https://github.com/Magedeline/fmod-mcp.git
 ```
 
-### Option B: Copy into your project
+### Option C: Clone and install from source (editable)
 
-Place `server.py` inside a folder called `fmod_mcp/` in your FMOD Studio
-project root (next to the `.fspro` file):
+```bash
+git clone https://github.com/Magedeline/fmod-mcp.git
+cd fmod-mcp
+pip install -e .
+```
+
+### Option D: Clone and run without installing
+
+```bash
+git clone https://github.com/Magedeline/fmod-mcp.git
+cd fmod-mcp
+pip install mcp>=1.0.0
+python -m fmod_mcp
+```
+
+### Option E: Copy into your project (no pip install at all)
+
+Place the `fmod_mcp/` folder inside your FMOD Studio project root (next to the `.fspro` file):
 
 ```
 MyProject/
@@ -58,16 +80,20 @@ MyProject/
 ├── Metadata/
 ├── GUIDs.txt
 └── fmod_mcp/
+    ├── __init__.py
+    ├── __main__.py
     └── server.py
 ```
 
 Then install the `mcp` package:
 
 ```bash
-pip install mcp
+pip install mcp>=1.0.0
 ```
 
-### 3. Configure your MCP client
+---
+
+## Configure your MCP client
 
 **Windsurf / Cursor** — add to `.windsurf/mcp.json` or equivalent:
 
@@ -96,6 +122,9 @@ pip install mcp
   }
 }
 ```
+
+> If you used **Option E** (copied `fmod_mcp/` into your project), change the args to:
+> `"args": ["fmod_mcp/server.py"]`
 
 ---
 
