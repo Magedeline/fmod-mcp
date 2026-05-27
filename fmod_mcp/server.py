@@ -33,13 +33,22 @@ except ImportError:
 # ---------------------------------------------------------------------------
 
 def _find_project_root() -> Path:
-    """Walk upward from this file's directory to find the .fspro file."""
+    """Walk upward from cwd (for pip installs) and then from this file."""
+    # When installed via pip the package lives in site-packages, so try cwd first.
+    candidate = Path.cwd().resolve()
+    for _ in range(6):
+        if list(candidate.glob("*.fspro")):
+            return candidate
+        candidate = candidate.parent
+
+    # Fallback for the old "copy fmod_mcp/ into project" workflow.
     candidate = Path(__file__).resolve().parent
     for _ in range(6):
         if list(candidate.glob("*.fspro")):
             return candidate
         candidate = candidate.parent
-    # Fallback: parent of fmod_mcp/
+
+    # Ultimate fallback: parent of fmod_mcp/
     return Path(__file__).resolve().parent.parent
 
 PROJECT_ROOT = _find_project_root()

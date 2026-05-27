@@ -32,7 +32,22 @@ live reload in FMOD Studio.
 
 ## Installation
 
-### 1. Copy into your project
+### Option A: Install from PyPI (recommended)
+
+```bash
+pip install fmod-mcp
+```
+
+Or with a virtual environment (recommended):
+
+```bash
+python -m venv .venv
+.venv/Scripts/activate      # Windows
+source .venv/bin/activate   # macOS / Linux
+pip install fmod-mcp
+```
+
+### Option B: Copy into your project
 
 Place `server.py` inside a folder called `fmod_mcp/` in your FMOD Studio
 project root (next to the `.fspro` file):
@@ -46,18 +61,9 @@ MyProject/
     └── server.py
 ```
 
-### 2. Install dependencies
+Then install the `mcp` package:
 
 ```bash
-pip install mcp
-```
-
-Or with a virtual environment (recommended):
-
-```bash
-python -m venv .venv
-.venv/Scripts/activate      # Windows
-source .venv/bin/activate   # macOS / Linux
 pip install mcp
 ```
 
@@ -70,7 +76,7 @@ pip install mcp
   "mcpServers": {
     "fmod": {
       "command": ".venv/Scripts/python.exe",
-      "args": ["fmod_mcp/server.py"],
+      "args": ["-m", "fmod_mcp"],
       "cwd": "/absolute/path/to/your/FmodProject"
     }
   }
@@ -84,7 +90,8 @@ pip install mcp
   "mcpServers": {
     "fmod": {
       "command": "python",
-      "args": ["/absolute/path/to/fmod_mcp/server.py"]
+      "args": ["-m", "fmod_mcp"],
+      "cwd": "/absolute/path/to/your/FmodProject"
     }
   }
 }

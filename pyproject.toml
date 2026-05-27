@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fmod-mcp"
+version = "0.1.0"
+description = "MCP server for FMOD Studio — AI-assisted project editing via XML metadata"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+keywords = ["fmod", "mcp", "model-context-protocol", "audio", "game-audio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/fmod-mcp"
+Repository = "https://github.com/yourusername/fmod-mcp"
+Issues = "https://github.com/yourusername/fmod-mcp/issues"
+
+[project.scripts]
+fmod-mcp = "fmod_mcp:run_server"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fmod_mcp*"]
